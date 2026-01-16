@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog de Viagens | Lugares Incríveis</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Importa uma fonte elegante do Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+
+    <style>
+        /* --- Reset e Configurações Básicas --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    background-color: #f4f7f6;
+    color: #333;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: #007BFF;
+}
+
+ul {
+    list-style: none;
+}
+
+/* --- Header e Navegação --- */
+#main-header {
+    background: #fff;
+    padding: 1rem 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+/* Classe adicionada via JavaScript quando o usuário rola */
+#main-header.sticky {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: #ffffff; /* Fundo branco fixo */
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: #333;
+}
+
+nav ul {
+    display: flex;
+}
+
+nav ul li a {
+    margin-left: 20px;
+    color: #333;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #007BFF;
+}
+
+/* --- Hero Section (Banner de Destaque) --- */
+#hero-section {
+    background: url('https://via.placeholder.com') no-repeat center center/cover;
+    height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.hero-content {
+    background: rgba(0, 0, 0, 0.4); /* Fundo semi-transparente para melhor leitura */
+    padding: 2rem 4rem;
+    border-radius: 10px;
+}
+
+#hero-section h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-family: 'Playfair Display', serif;
+}
+
+.cta-button {
+    background: #007BFF;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    margin-top: 1rem;
+    display: inline-block;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background: #0056b3;
+}
+
+/* --- Postagens do Blog --- */
+main.container {
+    padding: 4rem 20px;
+}
+
+.post-card {
+    background: #fff;
+    margin-bottom: 3rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    overflow: hidden; /* Garante que a imagem respeite o border-radius */
+}
+
+.post-card img {
+    width: 40%;
+    height: auto;
+    object-fit: cover;
+}
+
+.post-content {
+    padding: 2rem;
+    width: 60%;
+}
+
+.post-content h2 {
+    color: #333;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 0.5rem;
+}
+
+.post-meta {
+    font-size: 0.9rem;
+    color: #777;
+    margin-bottom: 1rem;
+    border-left: 3px solid #007BFF;
+    padding-left: 10px;
+}
+
+/* --- Rodapé --- */
+footer {
+    background: #333;
+    color: #fff;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+/* --- Responsividade (Media Queries) --- */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+    nav ul li a {
+        margin: 0;
+    }
+    .hero-content {
+        padding: 1rem 2rem;
+    }
+    #hero-section h2 {
+        font-size: 2rem;
+    }
+    .post-card {
+        flex-direction: column; /* Empilha a imagem e o texto em telas pequenas */
+    }
+    .post-card img, .post-content {
+        width: 100%;
+    }
+}
+
+
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="container nav-container">
+            <h1 class="logo"><a href="#home">Lugares Incríveis</a></h1>
+            <nav>
+                <ul>
+                    <li><a href="#posts">Postagens</a></li>
+                    <li><a href="#about">Sobre</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero-section">
+        <div class="hero-content">
+            <h2>Sua próxima aventura começa aqui.</h2>
+            <p>Inspiração e guias detalhados para viajantes de primeira viagem.</p>
+            <a href="#posts" class="cta-button">Ver Postagens Recentes</a>
+        </div>
+    </section>
+
+    <main id="posts" class="container">
+        <!-- Postagem 1 -->
+        <article class="post-card">
+            <img src="https://via.placeholder.com" alt="Foto de Paris">
+            <div class="post-content">
+                <h2>O Charme de Paris e a Torre Eiffel</h2>
+                <p class="post-meta">Por João | 20 de Janeiro, 2026</p>
+                <p>Descubra os cafés charmosos, os museus imperdíveis e como aproveitar ao máximo a cidade luz em 3 dias. Um guia completo para sua primeira visita!</p>
+                <a href="#">Ler Artigo Completo &rarr;</a>
+            </div>
+        </article>
+
+        <!-- Postagem 2 -->
+        <article class="post-card">
+            <img src="https://via.placeholder.com" alt="Foto da Trilha Inca no Peru">
+            <div class="post-content">
+                <h2>Trilha Inca: Rumo a Machu Picchu</h2>
+                <p class="post-meta">Por Maria | 15 de Janeiro, 2026</p>
+                <p>Prepare-se para uma das caminhadas mais desafiadoras e recompensadoras do mundo. Detalhes sobre aclimatação, custos e o que levar na mochila.</p>
+                <a href="#">Ler Artigo Completo &rarr;</a>
+            </div>
+        </article>
+    </main>
+
+    <footer id="contact">
+        <div class="container">
+            <p>&copy; 2026 Blog Lugares Incríveis. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
